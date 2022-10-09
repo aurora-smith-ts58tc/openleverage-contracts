@@ -365,6 +365,8 @@ contract("LPoolDelegator", async accounts => {
 
         assert.equal(await erc20Pool.getCash(), utils.toWei(25000).toString());
         assert.equal(await erc20Pool.totalSupply(), '29999998858447553797103');
+        m.log("logging-totalBorrows--cashs", await erc20Pool.totalBorrows(), await erc20Pool.totalReserves(), await erc20Pool.getCash())
+
         assert.equal(await erc20Pool.supplyRatePerBlock(), '4227972917');
         assert.equal((await erc20Pool.borrowRatePerBlock()).mul(blocksPerYear).toString(), '66666668725411200');
 
